@@ -1,0 +1,106 @@
+/* Dark mode theme adjustments */
+body {
+    font-family: 'Inter', sans-serif;
+}
+.prose-dark {
+    color: #d1d5db; /* gray-300 */
+}
+.prose-dark h1, .prose-dark h2, .prose-dark h3, .prose-dark h4 {
+    color: #f3f4f6; /* gray-100 */
+}
+.prose-dark blockquote {
+    color: #d1d5db; /* gray-300 */
+    border-left-color: #4b5563; /* gray-600 */
+    background-color: #1f2937; /* gray-800 */
+    padding: 1em;
+    border-radius: 8px;
+}
+.prose-dark strong {
+    color: #f3f4f6; /* gray-100 */
+}
+.prose-dark a {
+    color: #fde047; /* yellow-300 */
+}
+.prose-dark a:hover {
+    color: #facc15; /* yellow-400 */
+}
+.prose-dark details {
+    background-color: #1f2937; /* gray-800 */
+    border: 1px solid #374151; /* gray-700 */
+    border-radius: 8px;
+}
+.prose-dark summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: #fde047; /* yellow-300 */
+    padding: 0.75rem;
+}
+.prose-dark details[open] {
+    padding: 0.75rem;
+    padding-top: 0;
+}
+.prose-dark ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+}
+.prose-dark details ul {
+    margin-top: 0.5rem;
+}
+
+/* Stat Block Styles */
+.stat-block {
+    background-color: #fdf6e3; /* Parchment color */
+    border: 2px solid #c9a77e; /* Darker parchment border */
+    color: #5c4033; /* Dark brown text */
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Georgia', serif;
+    margin-top: 0.5rem;
+}
+.stat-block h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #8b0000; /* Dark red */
+    border-bottom: 2px solid #8b0000;
+    padding-bottom: 0.25rem;
+    margin-top: 0;
+}
+.stat-block p {
+    margin: 0.25rem 0;
+    line-height: 1.4;
+}
+.stat-block strong {
+    color: #5c4033;
+}
+.stat-block .actions {
+    border-top: 2px solid #8b0000;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+}
+.stat-block .actions h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #8b0000;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+.stat-block .actions p {
+    margin-left: 1rem;
+    text-indent: -1rem;
+}
+
+/* Hover Popup Styles */
+#monster-popup {
+    position: fixed;
+    display: none;
+    z-index: 100;
+    max-width: 350px;
+    pointer-events: none; /* Allows mouse events to pass through */
+}
+.monster-hover {
+    color: #fde047; /* yellow-300 */
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    cursor: help;
+    font-weight: 600;
+}

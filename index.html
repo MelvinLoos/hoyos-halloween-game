@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ossuary of Dread - GM Helper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="translations.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-gray-300">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+    <!-- Sidebar -->
+    <nav class="w-full md:w-1/4 lg:w-1/5 xl:w-1/6 bg-gray-900 md:bg-gray-800 p-6 md:sticky md:top-0 md:h-screen md:overflow-y-auto shadow-lg md:shadow-none z-10">
+        <h1 class="text-2xl font-bold text-yellow-500 mb-6 text-center md:text-left" data-lang-key="adventureTitle">The Ossuary of Dread</h1>
+        
+        <!-- Tower Tracker -->
+        <div class="bg-gray-700 md:bg-gray-800 p-4 rounded-lg mb-6 sticky top-0 md:static z-20">
+            <h2 class="text-2xl mb-3 text-center" data-lang-key="towerTitle">Tower of Dread</h2>
+            <div id="tower-display" class="text-4xl font-bold text-center mb-4 text-white">0 / 3</div>
+            <button id="tower-fall-btn" class="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded-lg transition-colors mb-3" data-lang-key="logFallButton">
+                Log a Tower Fall
+            </button>
+            <button id="tower-reset-btn" class="w-full bg-gray-600 hover:bg-gray-700 text-white text-sm py-1 px-3 rounded-lg transition-colors" data-lang-key="resetGameButton">
+                Reset Game
+            </button>
+        </div>
+
+        <!-- Current State -->
+        <div class="mb-6">
+            <h3 class="text-xl mb-3 text-yellow-600" data-lang-key="currentStateTitle">Current State</h3>
+            <div class="text-sm space-y-2">
+                <div>
+                    <strong data-lang-key="actLabel">Act:</strong>
+                    <span id="current-act" data-lang-key="act1Name">I - The Inheritance</span>
+                </div>
+                <div>
+                    <strong data-lang-key="monstersLabel">Monsters:</strong>
+                    <span id="monster-status" data-lang-key="statusStatic">Static</span>
+                </div>
+                <div>
+                    <strong data-lang-key="wraithLabel">Wraith:</strong>
+                    <span id="wraith-status" data-lang-key="statusDormant">Dormant</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW Language Switcher -->
+        <div class="mb-6">
+            <button id="lang-toggle-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm py-1 px-3 rounded-lg transition-colors" data-lang-key="langToggleButton">
+                Switch to Dutch
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <h3 class="text-xl mb-3 text-yellow-600" data-lang-key="navTitle">Navigation</h3>
+        <ul class="space-y-2">
+            <li><a href="#intro" class="hover:text-yellow-400" data-lang-key="navIntro">Introduction</a></li>
+            <li><a href="#mechanic" class="hover:text-yellow-400" data-lang-key="navMechanic">Tower Mechanic</a></li>
+            <li><a href="#act1" class="hover:text-yellow-400" data-lang-key="navAct1">Act I: The Inheritance</a></li>
+            <li><a href="#act2" class="hover:text-yellow-400" data-lang-key="navAct2">Act II: The Haunting</a></li>
+            <li><a href="#act3" class="hover:text-yellow-400" data-lang-key="navAct3">Act III: The Sunken Hour</a></li>
+            <li><a href="#locations" class="hover:text-yellow-400" data-lang-key="navLocations">Key Locations</a></li>
+            <li><a href="#endings" class="hover:text-yellow-400" data-lang-key="navEndings">Endings</a></li>
+            <li><a href="#dramatis" class="hover:text-yellow-400" data-lang-key="navDramatis">Dramatis Personae</a></li>
+        </ul>
+    </nav>
+        
+    <!-- Main Content -->
+    <main class="w-full md:w-3/4 lg:w-4/5 xl:w-5/6 p-6 md:p-10 lg:p-12 prose-dark max-w-4xl mx-auto">
+
+        <!-- Introduction -->
+        <section id="intro">
+            <h2 class="text-4xl text-yellow-500 border-b border-gray-700 pb-2" data-lang-key="adventureTitle">Adventure Prep: The Ossuary of Dread</h2>
+            <ul class="text-lg">
+                <li><strong data-lang-key="introSystem">System:</strong> <span data-lang-key="introSystemVal">Dungeons & Dragons 5th Edition</span></li>
+                <li><strong data-lang-key="introInspired">Inspired By:</strong> <span data-lang-key="introInspiredVal">Dread (The TTRPG)</span></li>
+                <li><strong data-lang-key="introLevel">Level:</strong> <span data-lang-key="introLevelVal">3 (Beginner-friendly)</span></li>
+                <li><strong data-lang-key="introPlayers">Player Count:</strong> <span data-lang-key="introPlayersVal">3-5</span></li>
+                <li><strong data-lang-key="introRuntime">Runtime:</strong> <span data-lang-key="introRuntimeVal">Approximately 3 hours</span></li>
+                <li><strong data-lang-key="introTheme">Theme:</strong> <span data-lang-key="introThemeVal">Gothic Horror, Psychological Dread, Haunted House</span></li>
+            </ul>
+
+            <h3 class="text-3xl mt-6" data-lang-key="premiseTitle">Core Premise</h3>
+            <p data-lang-key="premiseP1">The adventurers have been summoned to the decrepit, fog-shrouded Bonesworth Manor by a nervous lawyer, Barnaby Crooke. Each believes they are a named beneficiary of the late, eccentric, and cruel Lord Alistair Bonesworth. The only condition to claim their "fabulous inheritance": they must spend one night in the manor, from sundown to sunrise.</p>
+            <p data-lang-key="premiseP2">The manor, however, is not just a house. It is a prison for a malevolent entity, The Ageless Hunger, which Alistair captured and bound to a ritualistic totem: a tower of bones topped with a skull. The players are not heirs; they are bait, brought here to test the entity's prison with their fear.</p>
+        </section>
+
+        <!-- The Special Mechanic -->
+        <section id="mechanic" class="mt-12">
+            <h2 class="text-4xl text-yellow-500 border-b border-gray-700 pb-2" data-lang-key="mechanicTitle">The Special Mechanic: The Tower of Dread</h2>
+            <p data-lang-key="mechanicP1">This one-shot uses your Jenga-like bone tower as its core mechanic. Place the built tower in the center of the table. It represents the characters' collective resolve and the integrity of the entity's prison.</p>
+
+            <h3 class="text-3xl mt-6" data-lang-key="mechanicPullTitle">When Players Must Pull:</h3>
+            <ul>
+                <li data-lang-key="mechanicPull1">They fail a saving throw against a frightening effect (e.g., from a ghost's Horrifying Visage or a house event).</li>
+                <li data-lang-key="mechanicPull2">They attempt a "Desperate Act." This is any heroic, reckless, or uncertain action not covered by a standard skill check, where the GM rules the outcome is in serious doubt. (e.g., "I try to shield the cleric with my own body!" or "I read the Latin incantation aloud without knowing what it does!").</li>
+                <li data-lang-key="mechanicPull3">The House "Attacks." At key moments, you can ask a specific player (the one nearest the spooky thing) or the whole group (one pull each) to make a pull.</li>
+                <li data-lang-key="mechanicPull4">(Optional Rule): A player rolls a Natural 1 on any d20 roll (attack, save, or check).</li>
+            </ul>
+
+            <h3 class="text-3xl mt-6" data-lang-key="mechanicSuccessTitle">What Happens on a Successful Pull?</h3>
+            <p data-lang-key="mechanicSuccessP1">The player successfully pulls the bone and places it on top of the tower, as per the game's rules. Their character steels their nerve, resists the terror, or succeeds in their desperate act.</p>
+
+            <h3 class="text-3xl mt-6" data-lang-key="mechanicFailTitle">What Happens if the Tower Falls? The "Three Strikes" Rule</h3>
+            <p data-lang-key="mechanicFailP1">The game's tension and danger escalate with each fall. After any fall, the GM rebuilds the tower.</p>
+            
+            <!-- Hidden Fall Consequence Divs -->
+            <div id="first-fall-info" class="hidden bg-gray-800 p-6 rounded-lg border border-red-700 my-4">
+                <h4 class="text-3xl text-red-500" data-lang-key="fall1Title">👻 The FIRST Fall: The Awakening</h4>
+                <p><strong data-lang-key="fall1What">What Happens:</strong> <span data-lang-key="fall1WhatVal">The player who topples the tower is Captured.</span></p>
+                <blockquote data-lang-key="fall1Quote">"As the tower clatters down, ropes of pure darkness lash out from the floorboards. They wrap around your arms and legs, and you are dragged screaming into the dark, wet earth beneath the house. You are gone!"</blockquote>
+                <p><strong data-lang-key="fall1Status">The Player's Status:</strong> <span data-lang-key="fall1StatusVal">They are not out of the game. They awaken in the Crypt (see Key Locations), magically bound to the floor near the Physical Anchor.</span></p>
+                <p><strong data-lang-key="fall1Engaged">Keeping Them Engaged:</strong> <span data-lang-key="fall1EngagedVal">The captured player is now isolated and will be personally tormented by the entity.</span></p>
+                <p><strong data-lang-key="fall1GM">GM:</strong> <span data-lang-key="fall1GMVal">Cut to this player occasionally. Describe the cold, the dark, and the whispers.</span></p>
+                <blockquote data-lang-key="fall1GMQuote">"You are alone in the dark. The entity's voice fills your mind, 'They've forgotten you. They're going to leave you here.' It's trying to break your will. Make a pull to resist."</blockquote>
+                <p><strong data-lang-key="fall1Death">True Death:</strong> <span data-lang-key="fall1DeathVal">If this captured player topples the tower from one of their solo pulls, their character is truly consumed, their soul devoured. This is the only way a player is "eliminated."</span></p>
+                <p><strong data-lang-key="fall1Changes">How the Game Changes:</strong></p>
+                <ul>
+                    <li data-lang-key="fall1Change1">Act II begins immediately.</li>
+                    <!-- MODIFIED LI element -->
+                    <li>
+                        <strong data-lang-key="fall1Change2Strong">New Objective:</strong>
+                        <span data-lang-key="fall1Change2Text"> Rescue. The remaining party hears their friend's muffled, terrified screams echoing from below the house.</span>
+                    </li>
+                    <!-- MODIFIED LI element -->
+                    <li>
+                        <strong data-lang-key="fall1Change3Strong">The House Awakens:</strong>
+                        <span data-lang-key="fall1Change3Text1"> The monsters are no longer static. The 2x </span>
+                        <span class="monster-hover" data-monster="armor" data-lang-key="monsterArmorName">Animated Armors</span>
+                        <span data-lang-key="fall1Change3Text2">, 3x </span>
+                        <span class="monster-hover" data-monster="skeleton" data-lang-key="monsterSkeletonName">Skeletons</span>
+                        <span data-lang-key="fall1Change3Text3">, and 1x </span>
+                        <span class="monster-hover" data-monster="ghoul" data-lang-key="monsterGhoulName">Ghoul</span>
+                        <span data-lang-key="fall1Change3Text4"> are now actively patrolling the manor's ground floor and cellar. The hunt is on.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div id="second-fall-info" class="hidden bg-gray-800 p-6 rounded-lg border border-red-600 my-4">
+                <h4 class="text-3xl text-red-400" data-lang-key="fall2Title">💀 The SECOND Fall: The Manifestation</h4>
+                <p><strong data-lang-key="fall2What">What Happens:</strong> <span data-lang-key="fall2WhatVal">A second player from the main group is Captured and dragged to the Crypt to join the first.</span></p>
+                <p><strong data-lang-key="fall2Changes">How the Game Changes:</strong></p>
+                <ul>
+                    <li data-lang-key="fall2Change1">Act III begins immediately.</li>
+                    <!-- MODIFIED LI element -->
+                    <li>
+                        <span data-lang-key="fall2Change2Text1">The </span>
+                        <strong class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithAvatarName">Wraith (Avatar of the Hunger)</strong>
+                        <span data-lang-key="fall2Change2Text2"> manifests in the Foyer. The skull on the in-game tower now glows with a sickly green light.</span>
+                    </li>
+                    <!-- MODIFIED LI element -->
+                    <li>
+                        <strong data-lang-key="fall2Change3Strong">New Objective:</strong>
+                        <span data-lang-key="fall2Change3Text1_new"> The remaining players must now fight or evade a terrifying </span>
+                        <span class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithName">Wraith</span>
+                        <span data-lang-key="fall2Change3Text2"> and the patrolling monsters to get to the Crypt, free two allies, and destroy the Anchor.</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div id="third-fall-info" class="hidden bg-gray-800 p-6 rounded-lg border border-red-500 my-4">
+                <h4 class="text-3xl text-red-300" data-lang-key="fall3Title">👹 The THIRD Fall: The End</h4>
+                <p><strong data-lang-key="fall3What">What Happens:</strong> <span data-lang-key="fall3WhatVal">The prison is broken. The entity is free.</span></p>
+                <p><strong data-lang-key="fall3Changes">How the Game Changes:</strong></p>
+                <ul>
+                    <li data-lang-key="fall3Change1">This is the "Dread" Ending.</li>
+                    <li data-lang-key="fall3Change2">Any Captured players are immediately and irredeemably consumed.</li>
+                    <!-- MODIFIED LI element -->
+                    <li>
+                        <span data-lang-key="fall3Change3Text1">The </span>
+                        <span class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithName">Wraith</span>
+                        <span data-lang-key="fall3Change3Text2"> in the Foyer is empowered: its HP doubles, and its Life Drain attack recharges on a 4-6.</span>
+                    </li>
+                    <!-- MODIFIED LI element -->
+                    <li>
+                        <strong data-lang-key="fall3Change4Strong">New Objective: FLEE!</strong>
+                        <span data-lang-key="fall3Change4Text"> The house begins to violently shake and collapse. The players must find a way out before they are all killed.</span>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- Adventure Flow -->
+        <section id="flow" class="mt-12">
+            <h2 class="text-4xl text-yellow-500 border-b border-gray-700 pb-2" data-lang-key="flowTitle">Adventure Flow & Key Locations</h2>
+
+            <!-- Act I -->
+            <article id="act1" class="mt-6">
+                <h3 class="text-3xl" data-lang-key="act1Title">Act I: The Inheritance <span class="text-lg text-gray-400" data-lang-key="act1Time">(Approx. 45 Mins)</span></h3>
+                
+                <h4 class="text-2xl mt-4" data-lang-key="act1ArrivalTitle">1. The Arrival</h4>
+                <blockquote data-lang-key="act1ArrivalQuote">
+                    "The night is cold, and a biting fog clings to the ground, obscuring your feet. Before you looms Bonesworth Manor, a gothic nightmare of sharp angles and lightless windows, silhouetted against a sickly full moon. The iron gates groan open on their own. On the doorstep, a pale, sweaty man wrings his hands. This is Barnaby Crooke, the lawyer. He ushers you inside with a stammer."
+                </blockquote>
+
+                <h4 class="text-2xl mt-4" data-lang-key="act1FoyerTitle">2. The Foyer</h4>
+                <p><strong data-lang-key="act1FoyerDescLabel">Description:</strong> <span data-lang-key="act1FoyerDescVal">The Foyer is vast, cold, and covered in dust. A grand staircase sweeps up into darkness, though its upper steps appear to be collapsed and impassable. Doors lead to a drawing-room, a long hallway, and a servant's passage.</span></p>
+                <p><strong data-lang-key="act1FoyerNPCLabel">The NPC (Barnaby Crooke):</strong></p>
+                <details class="bg-gray-800 p-4 rounded-lg my-2">
+                    <summary data-lang-key="act1FoyerNPCSummary">GM Info: Barnaby Crooke</summary>
+                    <ul class="mt-2">
+                        <!-- MODIFIED LI element -->
+                        <li>
+                            <strong data-lang-key="act1FoyerNPC1Strong">Appearance:</strong>
+                            <span data-lang-key="act1FoyerNPC1Text"> Gaunt, with papers stuffed into every pocket. Smells of old parchment and cheap gin.</span>
+                        </li>
+                        <!-- MODIFIED LI element -->
+                        <li>
+                            <strong data-lang-key="act1FoyerNPC2Strong">Mannerisms:</strong>
+                            <span data-lang-key="act1FoyerNPC2Text"> Stutters, avoids eye contact, visibly terrified of the house.</span>
+                        </li>
+                        <!-- MODIFIED LI element -->
+                        <li>
+                            <strong data-lang-key="act1FoyerNPC3Strong">Role:</strong>
+                            <span data-lang-key="act1FoyerNPC3Text"> He reads the will, which is short and mocking. It declares they must all stay until dawn. As he finishes, the massive front doors slam shut and lock with the sound of a dozen heavy bolts. Barnaby whimpers, "Oh dear, oh dear... that's not supposed to happen. I... I shall be in the drawing-room. Do not... ah... wander." He then flees to the Drawing Room and locks the door.</span>
+                        </li>
+                    </ul>
+                </details>
+
+                <p><strong data-lang-key="act1FoyerDiscoveryLabel">The Discovery:</strong></p>
+                <p data-lang-key="act1FoyerDiscoveryP1">In the center of the Foyer, on a black marble pedestal, is an exact replica of the bone tower on your table.</p>
+                <p data-lang-key="act1FoyerDiscoveryP2">A note from Alistair is tacked to it:</p>
+                <blockquote class="bg-stone-800 border-stone-600" data-lang-key="act1FoyerNote">
+                    "To my 'heirs'—<br>
+                    You are not here for my wealth. You are here for my game. I caught a thing, a hungry shadow, and bound it in this pile of its former meals. This is its cage.<br>
+                    The rules are simple. The tower is the cage. Don't let the cage break.<br>
+                    Survive the night.<br>
+                    —A. Bonesworth"
+                </blockquote>
+                
+                <p><strong data-lang-key="act1FoyerInteractionLabel">First Interaction:</strong></p>
+                <!-- MODIFIED P element -->
+                <p>
+                    <span data-lang-key="act1FoyerInteractionP1Text1">The first player to touch the in-game tower feels a shocking cold and must make a </span>
+                    <strong data-lang-key="act1FoyerInteractionP1Text2">DC 12 Wisdom Saving Throw</strong>
+                    <span data-lang-key="act1FoyerInteractionP1Text3">.</span>
+                </p>
+                <!-- MODIFIED P element -->
+                <p>
+                    <strong data-lang-key="act1FoyerInteractionP2Text1">Fail:</strong>
+                    <span data-lang-key="act1FoyerInteractionP2Text2"> They are gripped by a vision of a thousand screaming faces, are </span>
+                    <strong data-lang-key="act1FoyerInteractionP2Text3">Frightened</strong>
+                    <span data-lang-key="act1FoyerInteractionP2Text4"> for 1 minute, and must </span>
+                    <strong data-lang-key="act1FoyerInteractionP2Text5">make a pull from the Tower of Dread</strong>
+                    <span data-lang-key="act1FoyerInteractionP2Text6">.</span>
+                </p>
+                <p data-lang-key="act1FoyerInteractionP3">(If the tower falls here, the First Fall triggers, and Act II begins immediately.)</p>
+            </article>
+
+            <!-- Act II -->
+            <article id="act2" class="mt-12">
+                <h3 class="text-3xl" data-lang-key="act2Title">Act II: The Haunting & The Rescue <span class="text-lg text-gray-400" data-lang-key="act2Time">(Approx. 1.5 Hours)</span></h3>
+                <p data-lang-key="act2P1">(This act begins either after the party explores from Act I or is triggered immediately by the First Fall. If triggered by the First Fall, remember the party's friend is in the Crypt and the monsters are patrolling.)</p>
+            </article>
+            
+            <!-- Act III -->
+            <article id="act3" class="mt-12">
+                <h3 class="text-3xl" data-lang-key="act3Title">Act III: The Sunken Hour <span class="text-lg text-gray-400" data-lang-key="act3Time">(Approx. 45 Mins)</span></h3>
+                <p data-lang-key="act3P1">(Triggered by the Second Fall.)</p>
+                
+                <h4 class="text-2xl mt-4" data-lang-key="act3ManifestTitle">1. The Manifestation</h4>
+                <!-- MODIFIED P element -->
+                <p>
+                    <span data-lang-key="act3ManifestP1Text1">A second player is Captured and dragged to the Crypt. The </span>
+                    <strong class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithAvatarName">Wraith (Avatar of the Hunger)</strong>
+                    <span data-lang-key="act3ManifestP1Text2"> immediately forms from the shadows in the Foyer. The skull on the in-game tower now glows with a bright, malevolent green light.</span>
+                </p>
+                
+                <h4 class="text-2xl mt-4" data-lang-key="act3ClimaxTitle">2. The Climax</h4>
+                <!-- MODIFIED P element -->
+                <p>
+                    <span data-lang-key="act3ClimaxP1Text1">The remaining players are in a desperate race. They must get to the Crypt to save their two friends, all while being hunted by the </span>
+                    <span class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithName">Wraith</span>
+                    <span data-lang-key="act3ClimaxP1Text2"> and the other patrolling monsters.</span>
+                </p>
+                
+                <details class="bg-gray-800 p-4 rounded-lg my-2">
+                    <summary data-lang-key="act3TacticSummary">GM Info: Wraith's Special Tactic</summary>
+                    <!-- MODIFIED P element -->
+                    <p class="mt-2">
+                        <span data-lang-key="act3TacticP1Text1">Any player who fails their save against the </span>
+                        <span class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithS">Wraith's</span>
+                        <span data-lang-key="act3TacticP1Text2_new"> Life Drain attack feels their soul being torn and is overwhelmed by terror. In addition to the necrotic damage, they must </span>
+                        <strong data-lang-key="act3TacticP1Text3">make a pull from the Tower of Dread</strong>
+                        <span data-lang-key="act3TacticP1Text4">.</span>
+                    </p>
+                </details>
+            </article>
+
+        </section>
+
+        <!-- Key Locations -->
+        <section id="locations" class="mt-12">
+            <h2 class="text-4xl text-yellow-500 border-b border-gray-700 pb-2" data-lang-key="locationsTitle">Key Locations</h2>
+
+            <h3 class="text-3xl mt-6" data-lang-key="locationsFloor1Title">Ground Floor</h3>
+            
+            <p><strong data-lang-key="locDrawingRoom">Drawing Room:</strong> <span data-lang-key="locDrawingRoomVal">Barnaby Crooke is in here, hiding and whimpering. He will not open the door.</span></p>
+            
+            <p><strong data-lang-key="locGallery">Portrait Gallery:</strong> <span data-lang-key="locGalleryVal">A long hallway lined with portraits of the Bonesworth ancestors. Their eyes seem to follow the players.</span></p>
+            <details class="bg-gray-800 p-4 rounded-lg my-2">
+                <summary data-lang-key="locGallerySummary">Encounter: Weeping Portraits</summary>
+                <p class="mt-2" data-lang-key="locGalleryP1">As they reach the center, the portraits all begin to whisper and weep.</p>
+                <blockquote data-lang-key="locGalleryQuote">"The whispers become a roar! Ghostly, spectral hands erupt from the paintings, grasping for you!"</blockquote>
+                <p><strong data-lang-key="locGalleryMech">Mechanic:</strong> <span data-lang-key="locGalleryMechVal">Every player must make a <strong>DC 13 Wisdom Saving Throw</strong>.</span></p>
+                <!-- MODIFIED P element -->
+                <p>
+                    <strong data-lang-key="locGalleryFailText1">Fail:</strong>
+                    <span data-lang-key="locGalleryFailText2"> They are </span>
+                    <strong data-lang-key="locGalleryFailText3">Frightened</strong>
+                    <span data-lang-key="locGalleryFailText4"> for 1 minute and must </span>
+                    <strong data-lang-key="locGalleryFailText5">make a pull from the Tower of Dread</strong>
+                    <span data-lang-key="locGalleryFailText6">.</span>
+                </p>
+            </details>
+
+            <p><strong data-lang-key="locNursery">Nursery:</strong> <span data-lang-key="locNurseryVal">This room is shockingly clean. A rocking horse, a crib, a wooden chest.</span></p>
+            <details class="bg-gray-800 p-4 rounded-lg my-2">
+                <summary data-lang-key="locNurserySummary">Encounter: Eliza's Spirit</summary>
+                <p class="mt-2" data-lang-key="locNurseryP1">A music box on a shelf begins to play a tinny, sad tune. The rocking horse rocks slowly on its own. This is the harmless, sad spirit of Eliza, Alistair's young sister. She is afraid of the "thing in the basement."</p>
+                <!-- MODIFIED P element -->
+                <p>
+                    <strong data-lang-key="locNurseryClueText1">Clue:</strong>
+                    <span data-lang-key="locNurseryClueText2"> If the players are kind, the word 'BASSEMENT' will be written in the dust on a window. A </span>
+                    <strong data-lang-key="locNurseryClueText3">DC 10 Intelligence (Investigation)</strong>
+                    <span data-lang-key="locNurseryClueText4"> check of the toy chest reveals a </span>
+                    <strong data-lang-key="locNurseryClueText5">Child's Diary (Clue 1)</strong>
+                    <span data-lang-key="locNurseryClueText6">. It mentions her 'shadow friend' who 'hurts people' and 'lives in the dark under the house.'</span>
+                </p>
+            </details>
+
+            <p><strong data-lang-key="locLibrary">Library:</strong> <span data-lang-key="locLibraryVal">Floor-to-ceiling bookshelves, many torn apart. A fireplace is choked with ash.</span></p>
+            <details class="bg-gray-800 p-4 rounded-lg my-2">
+                <summary data-lang-key="locLibrarySummary">Encounter & Clue: Library</summary>
+                <!-- MODIFIED P element -->
+                <p class="mt-2">
+                    <strong data-lang-key="locLibraryEnc">Encounter:</strong>
+                    <span data-lang-key="locLibraryEncVal1Text1"> This room is guarded by </span>
+                    <strong data-lang-key="locLibraryEncVal1Text2">2x </strong>
+                    <span class="monster-hover" data-monster="armor" data-lang-key="monsterArmorName">Animated Armors</span>
+                    <span data-lang-key="locLibraryEncVal2"> (if they aren't already patrolling).</span>
+                </p>
+                <!-- MODIFIED P element -->
+                <p>
+                    <strong data-lang-key="locLibraryClue">Clue:</strong>
+                    <span data-lang-key="locLibraryClueValText1"> On the desk is a locked box (</span>
+                    <strong data-lang-key="locLibraryClueValText2">DC 13 Thieves' Tools</strong>
+                    <span data-lang-key="locLibraryClueValText3">). Inside is </span>
+                    <strong data-lang-key="locLibraryClueValText4">Alistair's Journal (Clue 2)</strong>
+                    <span data-lang-key="locLibraryClueValText5">.</span>
+                </p>
+                <ul class="mt-2">
+                    <li data-lang-key="locLibraryClue1">It details how he found the Ageless Hunger in the crypts below the house.</li>
+                    <li data-lang-key="locLibraryClue2">He didn't capture it; he fed it, binding it to the tower to control it.</li>
+                    <!-- MODIFIED LI element -->
+                    <li>
+                        <strong data-lang-key="locLibraryClue3Strong">Key Insight:</strong>
+                        <span data-lang-key="locLibraryClue3Text"> The journal says the entity's only weakness is "light and life," and that its physical "anchor" is in the crypt.</span>
+                    </li>
+                </ul>
+            </details>
+
+            <h3 class="text-3xl mt-6" data-lang-key="locationsFloor0Title">Below Ground</h3>
+
+            <!-- MODIFIED P element -->
+            <p>
+                <strong data-lang-key="locCellar">Cellar:</strong>
+                <span data-lang-key="locCellarVal1Text1"> Accessed by a hidden, creaking door from the Foyer or a servant's hall. Stone steps lead down into a lightless, dirt-floored cellar smelling of spoiled wine and something metallic, like old blood. This area is patrolled by </span>
+                <strong data-lang-key="locCellarVal1Text2">3x </strong>
+                <span class="monster-hover" data-monster="skeleton" data-lang-key="monsterSkeletonName">Skeletons</span>
+                <span data-lang-key="locCellarVal2Text1"> and </span>
+                <strong data-lang-key="locCellarVal2Text2">1x </strong>
+                <span class="monster-hover" data-monster="ghoul" data-lang-key="monsterGhoulName">Ghoul</span>
+                <span data-lang-key="locCellarVal3"> (if not already encountered).</span>
+            </p>
+
+            <p><strong data-lang-key="locCrypt">Crypt:</strong> <span data-lang-key="locCryptVal">A section of the Cellar's wall has crumbled, revealing an older, darker crypt.</span></p>
+            <details class="bg-gray-800 p-4 rounded-lg my-2">
+                <summary data-lang-key="locCryptSummary">Encounter: The Anchor</summary>
+                <!-- MODIFIED P element -->
+                <p class="mt-2">
+                    <strong data-lang-key="locCryptAnchor">The Anchor:</strong>
+                    <span data-lang-key="locCryptAnchorValText1"> In the center is a ritual circle. Inside it is a pile of real bones that glow with a faint, sickly green light. This is the Physical Anchor for the tower. It has </span>
+                    <strong data-lang-key="locCryptAnchorValText2">AC 10, 20 HP,</strong>
+                    <span data-lang-key="locCryptAnchorValText3"> and is </span>
+                    <strong data-lang-key="locCryptAnchorValText4">vulnerable to Radiant and Bludgeoning damage</strong>
+                    <span data-lang-key="locCryptAnchorValText5">.</span>
+                </p>
+                <p><strong data-lang-key="locCryptPrisoners">The Prisoners:</strong> <span data-lang-key="locCryptPrisonersVal">Any Captured players are held here, bound by ropes of shadow. They can be freed by spending 1 minute cutting the bonds, dealing any Radiant damage to the bonds, or by destroying the Anchor.</span></p>
+            </details>
+        </section>
+
+        <!-- Endings -->
+        <section id="endings" class="mt-12">
+            <h2 class="text-4xl text-yellow-500 border-b border-gray-700 pb-2" data-lang-key="endingsTitle">Endings</h2>
+
+            <h3 class="text-3xl mt-6 text-green-400" data-lang-key="endGoodTitle">The "Good" Ending (Victory)</h3>
+            <!-- MODIFIED P element -->
+            <p>
+                <strong data-lang-key="endGoodTrigger">Trigger:</strong>
+                <span data-lang-key="endGoodTriggerVal1"> The players destroy the Physical Anchor in the Crypt OR they defeat the </span>
+                <span class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithName">Wraith</span>
+                <span data-lang-key="endGoodTriggerVal2"> before the Third Fall.</span>
+            </p>
+            <!-- MODIFIED P element -->
+            <p>
+                <strong data-lang-key="endGoodRes">Resolution:</strong>
+                <span data-lang-key="endGoodResVal1"> If the Anchor is destroyed, the </span>
+                <span class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithName">Wraith</span>
+                <span data-lang-key="endGoodResVal2"> in the Foyer dissolves with an unearthly shriek. If the </span>
+                <span class="monster-hover" data-monster="wraith" data-lang-key="monsterWraithName">Wraith</span>
+                <span data-lang-key="endGoodResVal3"> is defeated, the Anchor's glow in the Crypt fades. The house becomes utterly silent. The front doors swing open, revealing the first rays of dawn. Barnaby Crooke (if alive) stumbles out, hands them a small, heavy chest (the "inheritance" – 100gp each and one item, such as a +1 Weapon or an Amulet of Proof against Detection and Location). They have survived.</span>
+            </p>
+
+            <h3 class="text-3xl mt-6 text-red-400" data-lang-key="endBadTitle">The "Dread" Ending (Failure)</h3>
+            <p><strong data-lang-key="endBadTrigger">Trigger:</strong> <span data-lang-key="endBadTriggerVal">The Tower of Dread falls for the third time.</span></p>
+            <p><strong data-lang-key="endBadRes">Resolution:</strong> <span data-lang-key="endBadResVal">The entity is free. Any Captured players are immediately consumed. The house begins to violently shake and collapse. The objective is to FLEE. The players must make a final dash (possibly requiring a few final "Desperate Act" pulls) to break a window or find an exit. They tumble out into the fog as the manor collapses in on itself, unleashing the Ageless Hunger upon the world. They are alive, but they have failed, and they get no inheritance.</span></p>
+        </section>
+
+        <!-- Dramatis Personae -->
+        <section id="dramatis" class="mt-12">
+            <h2 class="text-4xl text-yellow-500 border-b border-gray-700 pb-2" data-lang-key="dramatisTitle">Dramatis Personae (NPCs & Monsters)</h2>
+            <p data-lang-key="dramatisP1">All stat blocks are simplified from the D&D 5th Edition Monster Manual.</p>
+
+            <div class="space-y-4 mt-6">
+                <details>
+                    <summary data-lang-key="npcCrooke">Barnaby Crooke (Commoner)</summary>
+                    <div class="stat-block">
+                        <h3>Barnaby Crooke (Commoner)</h3>
+                        <p>Medium humanoid, any alignment</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Armor Class</strong> 10</p>
+                        <p><strong>Hit Points</strong> 4 (1d8)</p>
+                        <p><strong>Speed</strong> 30 ft.</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>STR</strong> 10 (+0) | <strong>DEX</strong> 10 (+0) | <strong>CON</strong> 10 (+0) | <strong>INT</strong> 10 (+0) | <strong>WIS</strong> 10 (+0) | <strong>CHA</strong> 10 (+0)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Senses</strong> Passive Perception 10</p>
+                        <p><strong>Languages</strong> Any one language (usually Common)</p>
+                        <p><strong>Challenge</strong> 0 (10 XP)</p>
+                        <div class="actions">
+                            <h4>Actions</h4>
+                            <p><strong>Club.</strong> <em>Melee Weapon Attack:</em> +2 to hit, reach 5 ft., one target. <em>Hit:</em> 2 (1d4) bludgeoning damage.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary data-lang-key="monsterArmorPluralName">Animated Armor (2x)</summary>
+                    <div class="stat-block">
+                        <h3>Animated Armor</h3>
+                        <p>Medium construct, unaligned</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Armor Class</strong> 18 (natural armor)</p>
+                        <p><strong>Hit Points</strong> 33 (6d8 + 6)</p>
+                        <p><strong>Speed</strong> 25 ft.</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>STR</strong> 14 (+2) | <strong>DEX</strong> 11 (+0) | <strong>CON</strong> 13 (+1) | <strong>INT</strong> 1 (-5) | <strong>WIS</strong> 3 (-4) | <strong>CHA</strong> 1 (-5)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Damage Immunities</strong> poison, psychic</p>
+                        <p><strong>Condition Immunities</strong> blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned</p>
+                        <p><strong>Senses</strong> blindsight 60 ft. (blind beyond this radius), passive Perception 6</p>
+                        <p><strong>Languages</strong> —</p>
+                        <p><strong>Challenge</strong> 1 (200 XP)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Antimagic Susceptibility.</strong> The armor is incapacitated while in the area of an <em>antimagic field</em>. If targeted by <em>dispel magic</em>, the armor must succeed on a Constitution saving throw against the caster's spell save DC or fall unconscious for 1 minute.</p>
+                        <p><strong>False Appearance.</strong> While the armor remains motionless, it is indistinguishable from a normal suit of armor.</p>
+                        <div class="actions">
+                            <h4>Actions</h4>
+                            <p><strong>Slam.</strong> <em>Melee Weapon Attack:</em> +4 to hit, reach 5 ft., one target. <em>Hit:</em> 5 (1d6 + 2) bludgeoning damage.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary data-lang-key="monsterSkeletonPluralName">Skeleton (3x)</summary>
+                    <div class="stat-block">
+                        <h3>Skeleton</h3>
+                        <p>Medium undead, lawful evil</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Armor Class</strong> 13 (armor scraps)</p>
+                        <p><strong>Hit Points</strong> 13 (2d8 + 4)</p>
+                        <p><strong>Speed</strong> 30 ft.</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>STR</strong> 10 (+0) | <strong>DEX</strong> 14 (+2) | <strong>CON</strong> 15 (+2) | <strong>INT</strong> 6 (-2) | <strong>WIS</strong> 8 (-1) | <strong>CHA</strong> 5 (-3)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Damage Vulnerabilities</strong> bludgeoning</p>
+                        <p><strong>Damage Immunities</strong> poison</p>
+                        <p><strong>Condition Immunities</strong> exhaustion, poisoned</p>
+                        <p><strong>Senses</strong> darkvision 60 ft., passive Perception 9</p>
+                        <p><strong>Languages</strong> understands all languages it knew in life but can't speak</p>
+                        <p><strong>Challenge</strong> 1/4 (50 XP)</p>
+                        <div class="actions">
+                            <h4>Actions</h4>
+                            <p><strong>Shortsword.</strong> <em>Melee Weapon Attack:</em> +4 to hit, reach 5 ft., one target. <em>Hit:</em> 5 (1d6 + 2) piercing damage.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary data-lang-key="monsterGhoulPluralName">Ghoul (1x)</summary>
+                    <div class="stat-block">
+                        <h3>Ghoul</h3>
+                        <p>Medium undead, chaotic evil</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Armor Class</strong> 12</p>
+                        <p><strong>Hit Points</strong> 22 (5d8)</p>
+                        <p><strong>Speed</strong> 30 ft.</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>STR</strong> 13 (+1) | <strong>DEX</strong> 15 (+2) | <strong>CON</strong> 10 (+0) | <strong>INT</strong> 7 (-2) | <strong>WIS</strong> 10 (+0) | <strong>CHA</strong> 6 (-2)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Damage Immunities</strong> poison</p>
+                        <p><strong>Condition Immunities</strong> charmed, exhaustion, poisoned</p>
+                        <p><strong>Senses</strong> darkvision 60 ft., passive Perception 10</p>
+                        <p><strong>Languages</strong> Common</p>
+                        <p><strong>Challenge</strong> 1 (200 XP)</p>
+                        <div class="actions">
+                            <h4>Actions</h4>
+                            <p><strong>Bite.</strong> <em>Melee Weapon Attack:</em> +2 to hit, reach 5 ft., one creature. <em>Hit:</em> 9 (2d6 + 2) piercing damage.</p>
+                            <p><strong>Claws.</strong> <em>Melee Weapon Attack:</em> +4 to hit, reach 5 ft., one target. <em>Hit:</em> 7 (2d4 + 2) slashing damage. If the target is a creature other than an elf or undead, it must succeed on a DC 10 Constitution saving throw or be paralyzed for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary data-lang-key="monsterWraithFullName">The Ageless Hunger (Wraith)</summary>
+                    <div class="stat-block">
+                        <h3>Wraith</h3>
+                        <p>Medium undead, neutral evil</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Armor Class</strong> 13</p>
+                        <p><strong>Hit Points</strong> 67 (9d8 + 27)</p>
+                        <p><strong>Speed</strong> 0 ft., fly 60 ft. (hover)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>STR</strong> 6 (-2) | <strong>DEX</strong> 16 (+3) | <strong>CON</strong> 16 (+3) | <strong>INT</strong> 12 (+1) | <strong>WIS</strong> 14 (+2) | <strong>CHA</strong> 15 (+2)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Damage Resistances</strong> acid, cold, fire, lightning, thunder; bludgeoning, piercing, and slashing from nonmagical attacks</p>
+                        <p><strong>Damage Immunities</strong> necrotic, poison</p>
+                        <p><strong>Condition Immunities</strong> charmed, exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained</p>
+                        <p><strong>Senses</strong> darkvision 60 ft., passive Perception 12</p>
+                        <p><strong>Languages</strong> understands languages it knew in life but can't speak</p>
+                        <p><strong>Challenge</strong> 5 (1,800 XP)</p>
+                        <hr class="border-gray-600 my-2">
+                        <p><strong>Incorporeal Movement.</strong> The wraith can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object.</p>
+                        <p><strong>Sunlight Sensitivity.</strong> While in sunlight, the wraith has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.</p>
+                        <div class="actions">
+                            <h4>Actions</h4>
+                            <p><strong>Life Drain.</strong> <em>Melee Spell Attack:</em> +6 to hit, reach 5 ft., one creature. <em>Hit:</em> 21 (4d8 + 3) necrotic damage. The target must succeed on a DC 14 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0.</p>
+                            <p><strong>Create Specter.</strong> The wraith targets a humanoid within 10 feet of it that has been dead for no longer than 1 minute and died violently. The target's spirit rises as a specter... (Simplified for one-shot: this ability is not used).</p>
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+
+        <!-- END OF MAIN CONTENT -->
+    </main>
+
+    <!-- Monster Popup Container -->
+    <div id="monster-popup">
+        <!-- Stat blocks will be cloned into here -->
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- STATE ---
+            let appState = {
+                towerFalls: 0,
+                act: 1,
+                monstersPatrolling: false,
+                wraithManifested: false,
+                currentLanguage: 'en'
+            };
+
+            // --- SELECTORS ---
+            const towerDisplay = document.getElementById('tower-display');
+            const fallButton = document.getElementById('tower-fall-btn');
+            const resetButton = document.getElementById('tower-reset-btn');
+            const langToggleButton = document.getElementById('lang-toggle-btn'); // NEW: Language button
+            
+            const currentActDisplay = document.getElementById('current-act');
+            const monsterStatusDisplay = document.getElementById('monster-status');
+            const wraithStatusDisplay = document.getElementById('wraith-status');
+
+            const firstFallInfo = document.getElementById('first-fall-info');
+            const secondFallInfo = document.getElementById('second-fall-info');
+            const thirdFallInfo = document.getElementById('third-fall-info');
+
+            const allFallInfos = [firstFallInfo, secondFallInfo, thirdFallInfo];
+
+            // --- FUNCTIONS ---
+            function updateUI() {
+                towerDisplay.textContent = `${appState.towerFalls} / 3`;
+
+                // Reset fall info visibility
+                allFallInfos.forEach(info => info.classList.add('hidden'));
+
+                // Show fall info based on state
+                if (appState.towerFalls >= 1) {
+                    firstFallInfo.classList.remove('hidden');
+                }
+                if (appState.towerFalls >= 2) {
+                    secondFallInfo.classList.remove('hidden');
+                }
+                if (appState.towerFalls >= 3) {
+                    thirdFallInfo.classList.remove('hidden');
+                    fallButton.disabled = true;
+                    // NEW: Set key for translation
+                    fallButton.dataset.langKey = "endButton";
+                    fallButton.classList.remove('bg-red-700', 'hover:bg-red-800');
+                    fallButton.classList.add('bg-gray-500', 'cursor-not-allowed');
+                } else {
+                    fallButton.disabled = false;
+                    // NEW: Set key for translation
+                    fallButton.dataset.langKey = "logFallButton";
+                    fallButton.classList.add('bg-red-700', 'hover:bg-red-800');
+                    fallButton.classList.remove('bg-gray-500', 'cursor-not-allowed');
+                }
+
+                // Update Current State Display
+                // NEW: Set keys for translation
+                currentActDisplay.dataset.langKey = getActTextKey(appState.act);
+                monsterStatusDisplay.dataset.langKey = appState.monstersPatrolling ? 'statusPatrolling' : 'statusStatic';
+                wraithStatusDisplay.dataset.langKey = appState.wraithManifested ? 'statusManifested' : 'statusDormant';
+
+                // NEW: Call setLanguage to update all text
+                setLanguage(appState.currentLanguage);
+            }
+
+            // NEW: Renamed function to return a key
+            function getActTextKey(act) {
+                if (act === 1) return "act1Name";
+                if (act === 2) return "act2Name";
+                if (act === 3) return "act3Name";
+                return "act1Name";
+            }
+
+            function handleTowerFall() {
+                if (appState.towerFalls < 3) {
+                    appState.towerFalls++;
+                    
+                    if (appState.towerFalls === 1) {
+                        appState.act = 2;
+                        appState.monstersPatrolling = true;
+                    } else if (appState.towerFalls === 2) {
+                        appState.act = 3;
+                        appState.wraithManifested = true;
+                    }
+                    
+                    updateUI();
+                }
+            }
+
+            function resetGame() {
+                appState = {
+                    towerFalls: 0,
+                    act: 1,
+                    monstersPatrolling: false,
+                    wraithManifested: false,
+                    currentLanguage: appState.currentLanguage // Preserve language on reset
+                };
+                updateUI();
+            }
+
+            // --- NEW: SET LANGUAGE FUNCTION ---
+            // MODIFIED setLanguage function
+            function setLanguage(lang) {
+                appState.currentLanguage = lang;
+
+                // Update all elements with data-lang-key
+                document.querySelectorAll('[data-lang-key]').forEach(el => {
+                    const key = el.dataset.langKey;
+                    if (translations[key] && translations[key][lang]) {
+                         // ALWAYS use textContent to avoid breaking HTML and event listeners
+                         el.textContent = translations[key][lang];
+                    }
+                });
+
+                // Update the toggle button text separately
+                langToggleButton.textContent = lang === 'en' ? translations.langToggleButton.en : translations.langToggleButton.nl;
+            }
+            
+            // --- EVENT LISTENERS ---
+            fallButton.addEventListener('click', handleTowerFall);
+            resetButton.addEventListener('click', resetGame);
+            // NEW: Language toggle listener
+            langToggleButton.addEventListener('click', () => {
+                const newLang = appState.currentLanguage === 'en' ? 'nl' : 'en';
+                setLanguage(newLang);
+            });
+            
+            // Sidebar navigation
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // --- NEW HOVER POPUP LOGIC ---
+            const popup = document.getElementById('monster-popup');
+            const statBlockSources = {
+                armor: document.querySelector('[data-lang-key="monsterArmorPluralName"]').nextElementSibling,
+                skeleton: document.querySelector('[data-lang-key="monsterSkeletonPluralName"]').nextElementSibling,
+                ghoul: document.querySelector('[data-lang-key="monsterGhoulPluralName"]').nextElementSibling,
+                wraith: document.querySelector('[data-lang-key="monsterWraithFullName"]').nextElementSibling
+            };
+            
+            let currentPopupContent = null;
+
+            document.querySelectorAll('.monster-hover').forEach(span => {
+                span.addEventListener('mouseenter', (e) => {
+                    const monsterKey = e.target.dataset.monster;
+                    if (statBlockSources[monsterKey]) {
+                        // Clone the stat block to show in the popup
+                        currentPopupContent = statBlockSources[monsterKey].cloneNode(true);
+                        popup.innerHTML = ''; // Clear previous content
+                        popup.appendChild(currentPopupContent);
+                        popup.style.display = 'block';
+                        positionPopup(e);
+                    }
+                });
+
+                span.addEventListener('mouseleave', () => {
+                    popup.style.display = 'none';
+                    if (currentPopupContent) {
+                        popup.innerHTML = ''; // Clear content
+                        currentPopupContent = null;
+                    }
+                });
+
+                span.addEventListener('mousemove', positionPopup);
+            });
+
+            function positionPopup(e) {
+                if (!popup) return;
+
+                let x = e.clientX + 15;
+                let y = e.clientY + 15;
+
+                const popupRect = popup.getBoundingClientRect();
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+
+                // Adjust if popup goes off-screen
+                if (x + popupRect.width > viewportWidth) {
+                    x = e.clientX - popupRect.width - 15;
+                }
+                if (y + popupRect.height > viewportHeight) {
+                    y = e.clientY - popupRect.height - 15;
+                }
+
+                popup.style.left = `${x}px`;
+                popup.style.top = `${y}px`;
+            }
+
+            // --- END NEW HOVER POPUP LOGIC ---
+
+            // --- INITIALIZE ---
+            // NEW: Call setLanguage on initial load
+            setLanguage(appState.currentLanguage);
+            updateUI();
+        });
+    </script>
+</body>
+</html>
+
+
